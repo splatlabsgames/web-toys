@@ -1,0 +1,640 @@
+/*
+ * The styles of @splatlabsgames/web-toys: pretend pop-ups, the web page maker
+ * and the pretend search. Each sits on the stage of a WidgetFrame
+ * (@splatlabsgames/ui, whose styles.css it needs too). A toy is a pale desk
+ * with a pretend browser on it.
+ *
+ * Every class and variable starts with "splat-", so it can't change the page
+ * it is on.
+ */
+
+.splat-web {
+  /* The pretend browser's own colors: a web page is white, whatever the look. */
+  --splat-web-desk: var(--splat-tint, #eef6ff);
+  --splat-web-chrome: #dfe6f0;
+  --splat-web-page: #ffffff;
+  --splat-web-page-ink: #1b1b1f;
+  --splat-web-quiet: #5a6478;
+  --splat-web-line: #c3ccd9;
+  --splat-web-link: #1a4fb4;
+  --splat-web-address: #1e6b2f;
+  --splat-web-loud-top: #ffd84a;
+  --splat-web-loud-bottom: #ff8a1f;
+  --splat-web-ad: #8a5a00;
+  --splat-web-ad-fill: #fff1c2;
+  --splat-web-hit: #fff3a8;
+  --splat-web-shade: rgb(10 20 50 / 45%);
+  /* The page maker's pictures. */
+  --splat-web-gold: #f5b800;
+  --splat-web-red: #e0393e;
+  --splat-web-green: #2e9b4a;
+  --splat-web-brown: #8a5a2b;
+  --splat-web-blue: #3d7be0;
+  --splat-web-purple: #8a4fd1;
+
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 12px;
+  color: var(--splat-ink);
+  font-family: var(--splat-font, inherit);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  background: var(--splat-web-desk);
+}
+
+.splat-web[data-narrow] {
+  gap: 8px;
+  padding: 8px;
+}
+
+:where(.splat-web),
+:where(.splat-web) :where(*) {
+  box-sizing: border-box;
+}
+
+.splat-web p {
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * A page may style every list and button in its text, so each of ours is named
+ * with two classes, to outrank that.
+ */
+.splat-web .splat-web-things,
+.splat-web .splat-web-results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.splat-web button,
+.splat-web input,
+.splat-web select {
+  font: inherit;
+}
+
+.splat-web button:not(:disabled),
+.splat-web select {
+  cursor: pointer;
+}
+
+.splat-web :is(button, input, select):focus-visible {
+  outline: 3px solid var(--splat-focus);
+  outline-offset: 2px;
+}
+
+/* What to do, at the top. */
+.splat-web-about {
+  color: var(--splat-ink-soft);
+}
+
+.splat-web-key {
+  color: var(--splat-web-quiet);
+  font-size: 13px;
+}
+
+/* ---- The pretend browser ---- */
+
+.splat-web-browser {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--splat-web-page-ink);
+  background: var(--splat-web-page);
+  border: 2px solid var(--splat-edge);
+  border-radius: 12px;
+}
+
+.splat-web-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--splat-web-chrome);
+  border-bottom: 2px solid var(--splat-edge);
+}
+
+.splat-web .splat-web-nav {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--splat-ink);
+  background: var(--splat-web-page);
+  border: 2px solid var(--splat-web-line);
+  border-radius: 50%;
+}
+
+.splat-web .splat-web-address {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 12px;
+  overflow: hidden;
+  color: var(--splat-web-quiet);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--splat-web-page);
+  border: 2px solid var(--splat-web-line);
+  border-radius: 999px;
+}
+
+.splat-web-address strong {
+  color: var(--splat-web-page-ink);
+}
+
+.splat-web-view {
+  position: relative;
+  min-height: 190px;
+  font-weight: 600;
+}
+
+/* ---- What is shared by the pages in it ---- */
+
+.splat-web .splat-web-page-title {
+  margin-bottom: 8px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* ---- Pretend pop-ups ---- */
+
+.splat-web-site {
+  position: relative;
+  display: grid;
+  min-height: 250px;
+}
+
+.splat-web-site-page {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  justify-items: start;
+  padding: 16px;
+}
+
+/* A pop-up covers its page, which goes dim behind it. */
+.splat-web-site[data-covered] .splat-web-site-page {
+  grid-area: 1 / 1;
+  opacity: 0.35;
+}
+
+.splat-web-site[data-covered]::before {
+  content: "";
+  grid-area: 1 / 1;
+  background: var(--splat-web-shade);
+}
+
+.splat-web-popup {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-area: 1 / 1;
+  gap: 10px;
+  align-self: center;
+  justify-self: center;
+  width: min(100% - 24px, 380px);
+  margin: 12px 0;
+  padding: 16px;
+  background: var(--splat-web-page);
+  border: 2px solid var(--splat-web-quiet);
+  border-radius: 14px;
+  box-shadow: 0 6px 0 var(--splat-web-shade);
+}
+
+.splat-web .splat-web-popup-title {
+  padding-right: 34px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.splat-web-popup-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.splat-web-popup-buttons[data-trick] {
+  flex-direction: column;
+  align-items: center;
+}
+
+.splat-web-field {
+  display: grid;
+  gap: 6px;
+}
+
+.splat-web .splat-web-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  color: var(--splat-web-page-ink);
+  font-weight: 800;
+  text-align: left;
+  background: var(--splat-web-chrome);
+  border: 2px solid var(--splat-web-line);
+  border-radius: 10px;
+}
+
+.splat-web-check-box {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  background: var(--splat-web-page);
+  border: 3px solid var(--splat-web-quiet);
+  border-radius: 6px;
+}
+
+[aria-checked="true"] > .splat-web-check-box {
+  background: var(--splat-good);
+  border-color: var(--splat-good);
+  box-shadow: inset 0 0 0 3px var(--splat-web-page);
+}
+
+.splat-web-squares {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-width: 240px;
+}
+
+.splat-web .splat-web-square {
+  aspect-ratio: 1;
+  padding: 10px;
+  background: var(--splat-web-chrome);
+  border: 3px solid var(--splat-web-line);
+  border-radius: 10px;
+}
+
+.splat-web .splat-web-square[aria-pressed="true"] {
+  background: var(--splat-accent-soft);
+  border-color: var(--splat-brand);
+}
+
+.splat-web-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--splat-web-quiet);
+  color: var(--splat-web-quiet);
+}
+
+.splat-web-letters {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  background: var(--splat-web-chrome);
+  border-radius: 10px;
+}
+
+.splat-web-letters text {
+  fill: var(--splat-web-page-ink);
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.splat-web-letters path {
+  fill: none;
+  stroke: var(--splat-web-quiet);
+  stroke-width: 3;
+}
+
+.splat-web .splat-web-robot {
+  padding: 8px 10px;
+  color: var(--splat-web-page-ink);
+  font-size: 14px;
+  background: var(--splat-web-chrome);
+  border-radius: 10px;
+}
+
+.splat-web .splat-web-things {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.splat-web-things li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 6px 6px 12px;
+  border: 2px solid var(--splat-web-line);
+  border-radius: 10px;
+}
+
+.splat-web-things li[data-gone] {
+  color: var(--splat-web-quiet);
+}
+
+.splat-web-things li[data-gone] span {
+  text-decoration: line-through;
+}
+
+.splat-web-things em {
+  padding-right: 10px;
+}
+
+.splat-web-quiz {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.splat-web-quiz .splat-push {
+  text-align: left;
+}
+
+/* The answer a tricky pop-up wants: big and bright. */
+.splat-web .splat-web-loud {
+  padding: 12px 26px;
+  color: var(--splat-web-page-ink);
+  font-size: 19px;
+  font-weight: 800;
+  background: linear-gradient(
+    var(--splat-web-loud-top),
+    var(--splat-web-loud-bottom)
+  );
+  border: 3px solid var(--splat-web-loud-bottom);
+  border-radius: 999px;
+}
+
+/* The way out of one: small and gray. */
+.splat-web .splat-web-quiet {
+  padding: 4px 8px;
+  color: var(--splat-web-quiet);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+}
+
+.splat-web .splat-web-corner {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: var(--splat-web-quiet);
+  font-size: 12px;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+
+/* ---- The web page maker ---- */
+
+/* The page comes first, as wide as the toy, with its code under it. */
+.splat-web-maker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.splat-web-panels {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+/*
+ * A drawer of code: what it is for, then its lines. A shut drawer's body is
+ * `hidden`, and stays so: a `display` set here on every body would show it.
+ */
+.splat-web .splat-web-code-lines:not([hidden]) {
+  display: grid;
+  /* A long text box is cut to the drawer's width, and doesn't widen it. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 8px 12px 10px;
+}
+
+.splat-web-code-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+/* Switched off: the code is still there, and does nothing. */
+.splat-web-code-text[data-off] {
+  opacity: 0.45;
+}
+
+.splat-web .splat-web-line {
+  font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 2.3;
+  /* A long line of code goes on to the next row: nothing scrolls sideways. */
+  overflow-wrap: anywhere;
+}
+
+.splat-web-line[data-indent] {
+  padding-left: 18px;
+}
+
+/* A word of code that this page doesn't let you change. */
+.splat-web-code-value {
+  color: var(--splat-brand-deep);
+  font-weight: 700;
+}
+
+/*
+ * The made page, with no CSS of its own: as a browser shows plain HTML. The
+ * page's own CSS is set on each part, over this.
+ */
+.splat-web-made {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-height: 190px;
+  padding: 14px;
+  color: var(--splat-web-page-ink);
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.splat-web-made-h1 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.splat-web-made-h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.splat-web .splat-web-made-button {
+  padding: 3px 10px;
+  color: var(--splat-web-page-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  background: var(--splat-web-chrome);
+  border: 2px solid var(--splat-web-quiet);
+  border-radius: 4px;
+}
+
+.splat-web .splat-web-made-a {
+  padding: 0;
+  color: var(--splat-web-link);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+}
+
+.splat-web-made-img {
+  width: 72px;
+  height: 72px;
+}
+
+.splat-web-shape[data-shape="star"],
+.splat-web-shape[data-shape="sun"] {
+  fill: var(--splat-web-gold);
+  color: var(--splat-web-gold);
+}
+
+.splat-web-shape[data-shape="heart"] {
+  fill: var(--splat-web-red);
+}
+
+.splat-web-shape[data-shape="tree"] {
+  fill: var(--splat-web-green);
+}
+
+.splat-web-shape [data-part="trunk"] {
+  fill: var(--splat-web-brown);
+}
+
+.splat-web-shape[data-shape="circle"] {
+  fill: var(--splat-web-blue);
+}
+
+.splat-web-shape[data-shape="square"] {
+  fill: var(--splat-web-green);
+}
+
+.splat-web-shape[data-shape="triangle"] {
+  fill: var(--splat-web-red);
+}
+
+.splat-web-shape[data-shape="moon"] {
+  fill: var(--splat-web-purple);
+}
+
+/* ---- The pretend search ---- */
+
+.splat-web-search {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.splat-web-search-box {
+  display: flex;
+  /* On a phone the button goes under the box, so the box's words all show. */
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.splat-web-search-box .splat-text-box {
+  flex: 1 1 13em;
+  width: auto;
+}
+
+.splat-web-search-box .splat-push {
+  flex: none;
+}
+
+.splat-web .splat-web-results {
+  display: grid;
+  gap: 14px;
+}
+
+.splat-web .splat-web-result-site {
+  color: var(--splat-web-address);
+  font-size: 13px;
+}
+
+.splat-web-ad {
+  margin-right: 6px;
+  padding: 1px 7px;
+  color: var(--splat-web-ad);
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--splat-web-ad-fill);
+  border: 2px solid var(--splat-web-ad);
+  border-radius: 6px;
+}
+
+.splat-web .splat-web-result-title {
+  padding: 2px 0;
+  color: var(--splat-web-link);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+}
+
+.splat-web .splat-web-snippet {
+  color: var(--splat-web-quiet);
+  font-size: 14px;
+}
+
+.splat-web-snippet strong {
+  color: var(--splat-web-page-ink);
+  background: var(--splat-web-hit);
+}
+
+.splat-web-article {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.splat-web .splat-web-byline {
+  color: var(--splat-web-quiet);
+  font-size: 13px;
+}
+
+.splat-web-question {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--splat-paper);
+  border: 2px solid var(--splat-edge);
+  border-radius: 12px;
+}
+
+.splat-web .splat-web-ask {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.splat-web-answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

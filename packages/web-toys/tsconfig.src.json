@@ -1,0 +1,6 @@
+{
+  // The parts on their own: nothing of Node's, which a browser doesn't have.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": [] },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

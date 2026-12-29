@@ -5,6 +5,8 @@ version starts with `0.`, any release may change the API.
 
 ## Unreleased
 
+The first release made from GitHub. The code is the same as 0.1.0's.
+
 ## 0.1.0 (2026-12-29)
 
 Three toys about the web, from Splat Labs.

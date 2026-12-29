@@ -5,6 +5,8 @@ version starts with `0.`, any release may change the API.
 
 ## Unreleased
 
+## 0.1.0 (2026-12-29)
+
 Three toys about the web, from Splat Labs.
 
 - `PretendPopups`: a robot check, a word to type before something is deleted,

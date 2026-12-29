@@ -1,6 +1,6 @@
 {
   "name": "@splatlabsgames/web-toys",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Three toys about the web, for React: pretend pop-ups (a captcha, a box you type DELETE into, a button that waits), a web page maker for HTML, CSS and JavaScript, and a pretend search.",
   "keywords": [
     "web",

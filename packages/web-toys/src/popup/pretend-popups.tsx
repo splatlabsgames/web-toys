@@ -13,6 +13,7 @@ import {
   FrameButton,
   FrameProgress,
   Note,
+  PretendBrowser,
   Says,
   TextBox,
   WidgetFrame,
@@ -20,7 +21,7 @@ import {
   type ToyProps,
 } from "@splatlabsgames/ui";
 
-import { PretendBrowser, Shape } from "../browser";
+import { Shape } from "../shape";
 import {
   POPUP_WHY,
   popupChange,

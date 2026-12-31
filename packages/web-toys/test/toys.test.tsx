@@ -185,11 +185,11 @@ test("a search is answered from a page that was opened", async () => {
   assert.equal(titles[0], "Rubber spiders, 10 for the price of 6");
   assert.match(words(".splat-web-results li"), /Ad/);
   assert.match(
-    words(".splat-web-address"),
+    words(".splat-browser-address"),
     /search\.example\/\?q=spider%20legs/,
   );
   await press("Spiders");
-  assert.match(words(".splat-web-address"), /animal-book\.example/);
+  assert.match(words(".splat-browser-address"), /animal-book\.example/);
   assert.match(words(".splat-web-article"), /eight legs/);
   assert.equal(goal(), "done");
   assert.deepEqual(told, ["used", "passed"]);

@@ -96,66 +96,7 @@
   font-size: 13px;
 }
 
-/* ---- The pretend browser ---- */
-
-.splat-web-browser {
-  overflow: hidden;
-  min-width: 0;
-  color: var(--splat-web-page-ink);
-  background: var(--splat-web-page);
-  border: 2px solid var(--splat-edge);
-  border-radius: 12px;
-}
-
-.splat-web-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  background: var(--splat-web-chrome);
-  border-bottom: 2px solid var(--splat-edge);
-}
-
-.splat-web .splat-web-nav {
-  flex: none;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  color: var(--splat-ink);
-  background: var(--splat-web-page);
-  border: 2px solid var(--splat-web-line);
-  border-radius: 50%;
-}
-
-.splat-web .splat-web-address {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  padding: 5px 12px;
-  overflow: hidden;
-  color: var(--splat-web-quiet);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  background: var(--splat-web-page);
-  border: 2px solid var(--splat-web-line);
-  border-radius: 999px;
-}
-
-.splat-web-address strong {
-  color: var(--splat-web-page-ink);
-}
-
-.splat-web-view {
-  position: relative;
-  min-height: 190px;
-  font-weight: 600;
-}
-
-/* ---- What is shared by the pages in it ---- */
+/* ---- What is shared by the pages in the pretend browser ---- */
 
 .splat-web .splat-web-page-title {
   margin-bottom: 8px;

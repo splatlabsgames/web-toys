@@ -9,6 +9,7 @@ import {
   Button,
   FrameButton,
   FrameProgress,
+  PretendBrowser,
   Says,
   TextBox,
   WidgetFrame,
@@ -16,7 +17,6 @@ import {
   type ToyProps,
 } from "@splatlabsgames/ui";
 
-import { PretendBrowser } from "../browser";
 import {
   SEARCH_START,
   searchChange,

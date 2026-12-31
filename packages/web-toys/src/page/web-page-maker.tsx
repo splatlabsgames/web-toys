@@ -19,6 +19,7 @@ import {
   FrameButton,
   FrameProgress,
   PickList,
+  PretendBrowser,
   Says,
   Switch,
   TextBox,
@@ -27,7 +28,7 @@ import {
   type ToyProps,
 } from "@splatlabsgames/ui";
 
-import { PretendBrowser, Shape } from "../browser";
+import { Shape } from "../shape";
 import {
   PAGE_COLORS,
   PAGE_PICTURES,

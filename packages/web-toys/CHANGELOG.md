@@ -5,6 +5,10 @@ version starts with `0.`, any release may change the API.
 
 ## Unreleased
 
+- The pretend browser round each toy now comes from `@splatlabsgames/ui`, and
+  works as it did. Its class names now start with `splat-browser` in place of
+  `splat-web`, if your own styles name them.
+
 ## 0.1.1 (2026-12-29)
 
 The first release made from GitHub. The code is the same as 0.1.0's.
